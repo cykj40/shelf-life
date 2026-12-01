@@ -13,5 +13,33 @@ export default defineConfig({
 	},
 	use: {
 		baseURL: 'http://127.0.0.1:4173'
-	}
+	},
+	projects: [
+		{
+			name: 'setup',
+			testMatch: /auth\.setup\.ts/
+		},
+		{
+			name: 'chromium',
+			testIgnore: [
+				'**/labs/fixtures/**',
+				'**/labs/broken-traces/**',
+				/auth\.setup\.ts/,
+				/recording-example\.spec\.ts/
+			]
+		},
+		{
+			name: 'chromium-authenticated',
+			testMatch: /recording-example\.spec\.ts/,
+			use: {
+				storageState: 'playwright/.authentication/user.json'
+			},
+			dependencies: ['setup']
+		}
+	],
+	reporter: [
+		['html', { open: 'never', outputFolder: 'playwright-reporter/html' }],
+		['json', { outputFile: 'playwright-report/report.json' }],
+		['list']
+	]
 });
